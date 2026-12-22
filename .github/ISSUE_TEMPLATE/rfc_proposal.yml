@@ -1,0 +1,213 @@
+name: RFC Proposal
+description: Propose a language or specification RFC for Veyll
+title: "[RFC] "
+labels: ["rfc"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Veyll RFC Process
+
+        RFCs (Requests for Comments) are the formal mechanism for proposing substantial changes to the Veyll language, specification, or core architecture.
+
+        **Before filing:**
+        - Read the [RFC process](https://github.com/veyll-lang/spec/blob/main/RFC_PROCESS.md)
+        - Check [existing RFCs](https://github.com/veyll-lang/spec/issues?q=label%3Arfc) for duplicates
+        - Discuss informally in [Discussions](https://github.com/orgs/veyll-lang/discussions/categories/rfcs) first
+
+  - type: input
+    id: rfc_title
+    attributes:
+      label: RFC Title
+      description: Concise, descriptive title (e.g., "Add temporal match expressions", "Constraint solver incremental mode")
+      placeholder: "RFC: Add temporal match expressions"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: rfc_category
+    attributes:
+      label: RFC Category
+      description: Which area does this RFC affect?
+      options:
+        - Language Syntax & Semantics
+        - Temporal Constraint Solver
+        - Type System
+        - Standard Library
+        - Compiler Architecture (veylc)
+        - Runtime / Replay Engine
+        - Tooling (Prism, Trace, Loom, VS Code)
+        - Specification / Verification
+        - Governance / Process
+    validations:
+      required: true
+
+  - type: input
+    id: authors
+    attributes:
+      label: Authors
+      description: GitHub handles of RFC authors
+      placeholder: "@author1, @author2"
+    validations:
+      required: true
+
+  - type: input
+    id: shepherd
+    attributes:
+      label: Shepherd (Optional)
+      description: Maintainer willing to shepherd this RFC through the process
+      placeholder: "@maintainer"
+    validations:
+      required: false
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One-paragraph summary of the proposal
+      placeholder: This RFC proposes adding temporal match expressions to allow pattern matching across branching timelines...
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: Why is this change needed? What problems does it solve? Use cases?
+      placeholder: |
+        Currently, developers must...
+        This limits...
+        Use cases:
+        1. ...
+        2. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: design
+    attributes:
+      label: Detailed Design
+      description: Complete design including syntax, semantics, solver changes, type rules, and examples
+      render: markdown
+      placeholder: |
+        ## Syntax
+        ```vyl
+        // temporal match syntax
+        ```
+
+        ## Semantics
+        - Timeline branching: ...
+        - Constraint propagation: ...
+        - Convergence rules: ...
+
+        ## Type Rules
+        ```rust
+        // type checking rules
+        ```
+
+        ## Examples
+        ```vyl
+        // complete example
+        ```
+    validations:
+      required: true
+
+  - type: textarea
+    id: temporal_semantics
+    attributes:
+      label: Temporal Semantics Analysis
+      description: Rigorous analysis of impact on branching timelines, constraint solving, reversible execution, deterministic replay, and verification
+      render: markdown
+      placeholder: |
+        ### Branching Timelines
+        - How does this create/merge/prune branches?
+
+        ### Constraint Solving
+        - New constraint kinds?
+        - Solver complexity impact?
+
+        ### Reversible Execution
+        - Can this be stepped backward?
+        - State hash determinism?
+
+        ### Deterministic Replay
+        - Replay semantics preserved?
+        - Trace format changes?
+
+        ### Verification
+        - New verification conditions?
+        - Spec updates needed?
+    validations:
+      required: true
+
+  - type: textarea
+    id: drawbacks
+    attributes:
+      label: Drawbacks
+      description: Why might this NOT be a good idea? Complexity, performance, learning curve?
+      placeholder: |
+        - Increased language complexity: ...
+        - Solver performance: ...
+        - Migration burden: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: What other designs were considered? Why were they rejected?
+      placeholder: |
+        - Alternative 1: ... (rejected because...)
+        - Alternative 2: ... (rejected because...)
+    validations:
+      required: true
+
+  - type: textarea
+    id: prior_art
+    attributes:
+      label: Prior Art
+      description: Related work in other languages, research papers, or prior Veyll discussions
+      placeholder: |
+        - Language X: ...
+        - Paper: ...
+        - Discussion: #...
+    validations:
+      required: false
+
+  - type: textarea
+    id: unresolved
+    attributes:
+      label: Unresolved Questions
+      description: Open questions requiring community input or further research
+      placeholder: |
+        - Question 1: ...
+        - Question 2: ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: migration
+    attributes:
+      label: Migration Strategy
+      description: How will existing code migrate? Breaking changes? Compatibility period?
+      placeholder: |
+        - Edition/version: ...
+        - Automated migration: ...
+        - Deprecation timeline: ...
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: RFC Checklist
+      options:
+        - label: I have read the Veyll RFC Process
+          required: true
+        - label: This RFC includes complete temporal semantics analysis
+          required: true
+        - label: I have discussed this informally in Discussions before filing
+          required: true
+        - label: I am willing to iterate on this RFC based on feedback
+          required: true

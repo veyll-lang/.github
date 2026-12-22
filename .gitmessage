@@ -1,0 +1,33 @@
+# <type>(<scope>): <subject>
+#
+# Types:
+#   feat     - New feature
+#   fix      - Bug fix
+#   docs     - Documentation only
+#   refactor - Code change that neither fixes a bug nor adds a feature
+#   perf     - Performance improvement
+#   test     - Adding or modifying tests
+#   chore    - Maintenance, build, deps, tooling
+#   ci       - CI/CD changes
+#   build    - Build system or external dependencies
+#
+# Scopes (examples):
+#   veylc, solver, runtime, stdlib, cli
+#   prism, loom, trace, spec, docs, vscode
+#   .github (org-wide files)
+#
+# Subject: imperative mood, lowercase, no period, max 72 chars
+#
+# Body: explain WHAT and WHY (not HOW), wrap at 72 chars
+#
+# Footer: reference issues, breaking changes
+#   Closes #123
+#   Breaking Change: <description>
+
+# Example:
+# feat(veylc): add temporal match expressions
+#
+# Introduces `match` over timeline states with constraint guards.
+# Required for RFC #42 implementation.
+#
+# Closes #123

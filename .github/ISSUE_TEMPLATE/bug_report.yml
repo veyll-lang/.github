@@ -1,0 +1,129 @@
+name: Bug Report
+description: Report a bug in veyll, veylc, Prism, Loom, Trace, Spec, Docs, or VS Code extension
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please fill out the form below with as much detail as possible.
+        For veylc compiler issues, include a minimal `.vyl` reproduction and the timeline trace if available.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which component is affected?
+      options:
+        - veyll/veylc (core language, compiler, solver, runtime, stdlib, CLI)
+        - prism (IDE for .vyl, constraints, branching timelines)
+        - loom (package registry, constraint module manager)
+        - trace (temporal debugger, deterministic replay)
+        - spec (formal specification, verification semantics)
+        - docs (documentation, guides, learning resources)
+        - vscode (VS Code extension)
+        - .github (org-wide files, templates, workflows)
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Version of the affected component (e.g., veylc 0.1.0-dev, commit hash)
+      placeholder: "veylc 0.1.0-dev (commit abc123)"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating System
+      description: OS and version where the bug occurs
+      placeholder: "Windows 11 26300 / Ubuntu 24.04 / macOS 15.2"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: Clear and concise description of the bug
+      placeholder: What happened? What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal Reproduction (.vyl)
+      description: Minimal `.vyl` code that reproduces the issue. Include `veylc` command used.
+      render: vyl
+      placeholder: |
+        // example.vyl
+        fn main() -> i32 {
+            let x: i32 = 42;
+            return x;
+        }
+    validations:
+      required: false
+
+  - type: textarea
+    id: timeline_trace
+    attributes:
+      label: Timeline Trace (if applicable)
+      description: Paste the relevant timeline trace or constraint solver output from `veylc --trace` or `trace replay`
+      render: text
+      placeholder: |
+        [TIMELINE] t=0: fn main() -> i32 { ... }
+        [CONSTRAINT] x: i32 = 42 @ t=1 SATISFIED
+        [BRANCH] timeline_1: returned 42 @ t=2
+    validations:
+      required: false
+
+  - type: textarea
+    id: veylc_output
+    attributes:
+      label: veylc Output / Error Message
+      description: Full compiler output, error message, or panic trace
+      render: text
+      placeholder: |
+        error[E0308]: mismatched types
+         --> example.vyl:3:13
+          |
+        3 |     let x: i32 = "not an int";
+          |             ^^^ expected i32, found &str
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behaviour
+      description: What should have happened?
+      placeholder: The compiler should accept this code because...
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Any other information, configuration, or logs that might help
+      placeholder: |
+        - Config: ...
+        - Related issues: #...
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues and this is not a duplicate
+          required: true
+        - label: I have provided a minimal reproduction
+          required: false
+        - label: This bug is reproducible on the latest release
+          required: true

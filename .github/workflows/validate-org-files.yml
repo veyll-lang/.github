@@ -1,0 +1,272 @@
+name: Validate Org Files
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate YAML syntax
+        run: |
+          echo "Validating YAML files..."
+          find . -name "*.yml" -o -name "*.yaml" | while read -r file; do
+            echo "Checking $file"
+            python3 -c "import yaml; yaml.safe_load(open('$file'))" || exit 1
+          done
+          echo "All YAML files valid"
+
+      - name: Validate JSON syntax
+        run: |
+          echo "Validating JSON files..."
+          find . -name "*.json" | while read -r file; do
+            echo "Checking $file"
+            python3 -c "import json; json.load(open('$file'))" || exit 1
+          done
+          echo "All JSON files valid"
+
+      - name: Validate SVG syntax
+        run: |
+          echo "Validating SVG files..."
+          find . -name "*.svg" | while read -r file; do
+            echo "Checking $file"
+            xmllint --noout "$file" 2>/dev/null || {
+              echo "ERROR: Invalid SVG: $file"
+              exit 1
+            }
+          done
+          echo "All SVG files valid"
+
+      - name: Validate Markdown links
+        run: |
+          echo "Validating relative links in Markdown files..."
+          python3 << 'EOF'
+          import re
+          import sys
+          from pathlib import Path
+
+          errors = []
+          md_files = list(Path('.').rglob('*.md'))
+
+          for md_file in md_files:
+            content = md_file.read_text(encoding='utf-8')
+            # Find markdown links: [text](path)
+            links = re.findall(r'\[([^\]]*)\]\(([^)]+)\)', content)
+            for text, link in links:
+              # Skip absolute URLs and anchors
+              if link.startswith(('http://', 'https://', '#', 'mailto:')):
+                continue
+              # Resolve relative to markdown file
+              target = (md_file.parent / link).resolve()
+              try:
+                target.relative_to(Path('.').resolve())
+              except ValueError:
+                errors.append(f"{md_file}: Link points outside repo: {link}")
+                continue
+              if not target.exists():
+                errors.append(f"{md_file}: Broken link: {link} -> {target}")
+
+          if errors:
+            for e in errors:
+              print(f"ERROR: {e}", file=sys.stderr)
+            sys.exit(1)
+          print("All relative links valid")
+          EOF
+
+      - name: Validate issue template structure
+        run: |
+          echo "Validating issue template structure..."
+          python3 << 'EOF'
+          import yaml
+          import sys
+          from pathlib import Path
+
+          required_fields = ['name', 'description', 'title', 'labels', 'body']
+          template_dir = Path('.github/ISSUE_TEMPLATE')
+          errors = []
+
+          for template in template_dir.glob('*.yml'):
+            with open(template) as f:
+              data = yaml.safe_load(f)
+            for field in required_fields:
+              if field not in data:
+                errors.append(f"{template}: Missing required field: {field}")
+            if 'body' in data:
+              for i, item in enumerate(data['body']):
+                if 'type' not in item:
+                  errors.append(f"{template}: Body item {i} missing 'type'")
+                if item.get('type') in ('input', 'textarea', 'dropdown') and 'id' not in item:
+                  errors.append(f"{template}: Body item {i} ({item.get('type')}) missing 'id'")
+
+          if errors:
+            for e in errors:
+              print(f"ERROR: {e}", file=sys.stderr)
+            sys.exit(1)
+          print("All issue templates valid")
+          EOF
+
+      - name: Validate workflow syntax
+        run: |
+          echo "Validating workflow YAML..."
+          python3 << 'EOF'
+          import yaml
+          import sys
+          from pathlib import Path
+
+          workflow_dir = Path('.github/workflows')
+          errors = []
+
+          for workflow in workflow_dir.glob('*.yml'):
+            with open(workflow) as f:
+              data = yaml.safe_load(f)
+            required = ['name', 'on', 'jobs']
+            for field in required:
+              if field not in data:
+                errors.append(f"{workflow}: Missing required field: {field}")
+            if 'jobs' in data:
+              for job_name, job in data['jobs'].items():
+                if 'runs-on' not in job:
+                  errors.append(f"{workflow}: Job '{job_name}' missing 'runs-on'")
+                if 'steps' not in job:
+                  errors.append(f"{workflow}: Job '{job_name}' missing 'steps'")
+
+          if errors:
+            for e in errors:
+              print(f"ERROR: {e}", file=sys.stderr)
+            sys.exit(1)
+          print("All workflows valid")
+          EOF
+
+      - name: Check asset references
+        run: |
+          echo "Checking asset references in profile/README.md..."
+          python3 << 'EOF'
+          import re
+          import sys
+          from pathlib import Path
+
+          readme = Path('profile/README.md')
+          content = readme.read_text(encoding='utf-8')
+
+          # Find image references
+          images = re.findall(r'!\[([^\]]*)\]\(([^)]+)\)', content)
+          images += re.findall(r'<img[^>]+src=["\']([^"\']+)["\']', content)
+          images += re.findall(r'<source[^>]+srcset=["\']([^"\']+)["\']', content)
+
+          errors = []
+          for img in images:
+            # Handle srcset with multiple sources
+            for src in img.split(','):
+              src = src.strip().split()[0]
+              if src.startswith(('http://', 'https://', 'data:')):
+                continue
+              target = (readme.parent / src).resolve()
+              try:
+                target.relative_to(Path('.').resolve())
+              except ValueError:
+                errors.append(f"Asset points outside repo: {src}")
+                continue
+              if not target.exists():
+                errors.append(f"Missing asset: {src} -> {target}")
+
+          if errors:
+            for e in errors:
+              print(f"ERROR: {e}", file=sys.stderr)
+            sys.exit(1)
+          print("All asset references valid")
+          EOF
+
+  validate-tokens:
+    name: Validate Design Tokens
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate veyll-tokens.json
+        run: |
+          echo "Validating veyll-tokens.json structure..."
+          python3 << 'EOF'
+          import json
+          import sys
+          from pathlib import Path
+
+          tokens_file = Path('assets/veyll-tokens.json')
+          if not tokens_file.exists():
+            print(f"ERROR: {tokens_file} not found", file=sys.stderr)
+            sys.exit(1)
+
+          with open(tokens_file) as f:
+            data = json.load(f)
+
+          # Check required top-level keys
+          required_keys = ['color', 'typography', 'spacing', 'border', 'shadow', 'motion']
+          for key in required_keys:
+            if key not in data:
+              print(f"ERROR: Missing required token category: {key}", file=sys.stderr)
+              sys.exit(1)
+
+          # Check color tokens have dark/light modes
+          if 'color' in data:
+            for category, tokens in data['color'].items():
+              if isinstance(tokens, dict):
+                for token_name, token_value in tokens.items():
+                  if isinstance(token_value, dict):
+                    if 'dark' not in token_value or 'light' not in token_value:
+                      print(f"WARNING: Token {category}.{token_name} missing dark/light values")
+
+          print("Design tokens structure valid")
+          EOF
+
+      - name: Validate veyll-tokens.css
+        run: |
+          echo "Validating veyll-tokens.css..."
+          python3 << 'EOF'
+          import sys
+          from pathlib import Path
+
+          css_file = Path('assets/veyll-tokens.css')
+          if not css_file.exists():
+            print(f"ERROR: {css_file} not found", file=sys.stderr)
+            sys.exit(1)
+
+          content = css_file.read_text(encoding='utf-8')
+
+          # Basic checks
+          if ':root' not in content:
+            print("ERROR: Missing :root selector", file=sys.stderr)
+            sys.exit(1)
+          if '@media (prefers-color-scheme: dark)' not in content and '[data-theme="dark"]' not in content:
+            print("ERROR: Missing dark mode media query or data-theme selector", file=sys.stderr)
+            sys.exit(1)
+          if '@media (prefers-color-scheme: light)' not in content and '[data-theme="light"]' not in content:
+            print("ERROR: Missing light mode media query or data-theme selector", file=sys.stderr)
+            sys.exit(1)
+
+          # Check for key brand tokens
+          required_tokens = [
+            '--brand-primary',
+            '--brand-secondary',
+            '--brand-accent',
+            '--bg-primary',
+            '--text-primary',
+            '--state-success',
+            '--state-warning',
+            '--state-error',
+          ]
+          for token in required_tokens:
+            if token not in content:
+              print(f"WARNING: Missing expected token: {token}")
+
+          print("CSS tokens file valid")
+          EOF

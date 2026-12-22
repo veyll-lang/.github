@@ -1,0 +1,120 @@
+name: Feature Request
+description: Propose a new feature or enhancement for Veyll
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing a feature. Please describe the problem, the proposed solution,
+        and the impact on Veyll's temporal semantics.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Target Component
+      description: Which component would this feature affect?
+      options:
+        - veyll/veylc (core language, compiler, solver, runtime, stdlib, CLI)
+        - prism (IDE for .vyl, constraints, branching timelines)
+        - loom (package registry, constraint module manager)
+        - trace (temporal debugger, deterministic replay)
+        - spec (formal specification, verification semantics)
+        - docs (documentation, guides, learning resources)
+        - vscode (VS Code extension)
+        - .github (org-wide files, templates, workflows)
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What problem does this solve? Why is it needed?
+      placeholder: Currently, users cannot...
+    validations:
+      required: true
+
+  - type: textarea
+    id: temporal_impact
+    attributes:
+      label: Temporal Semantics Impact
+      description: How does this affect Veyll's temporal constraint model? (branching timelines, constraint solving, reversible execution, deterministic replay, verification)
+      placeholder: |
+        This introduces a new constraint kind that...
+        - Affects branching: ...
+        - Impacts solver: ...
+        - Replay semantics: ...
+        - Verification: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_design
+    attributes:
+      label: Proposed Design
+      description: Describe the feature design. Include syntax examples, API sketches, or solver changes.
+      render: markdown
+      placeholder: |
+        ## Syntax
+        ```vyl
+        // proposed syntax
+        ```
+
+        ## Solver Changes
+        - New constraint kind: ...
+        - Propagation rules: ...
+
+        ## API
+        ```rust
+        // Rust API sketch
+        ```
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: What other approaches were considered and why were they rejected?
+      placeholder: |
+        - Alternative 1: ... (rejected because...)
+        - Alternative 2: ... (rejected because...)
+    validations:
+      required: false
+
+  - type: textarea
+    id: migration
+    attributes:
+      label: Migration & Compatibility
+      description: How does this affect existing code? Breaking changes? Migration path?
+      placeholder: |
+        - Breaking: Yes/No
+        - Migration: ...
+        - Compatibility layer: ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Links to discussions, RFCs, research papers, or related issues
+      placeholder: |
+        - Discussion: #...
+        - RFC: ...
+        - Prior art: ...
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues and RFCs for similar proposals
+          required: true
+        - label: This proposal includes temporal semantics impact analysis
+          required: true
+        - label: I am willing to help implement this feature
+          required: false

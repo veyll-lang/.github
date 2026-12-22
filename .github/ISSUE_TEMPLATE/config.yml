@@ -1,0 +1,20 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Documentation"
+    url: https://docs.veyll.org
+    about: Browse official documentation, guides, and .vyl learning resources
+  - name: "Discussions"
+    url: https://github.com/orgs/veyll-lang/discussions
+    about: Ask questions, discuss ideas, and engage with the community
+  - name: "Language Specification"
+    url: https://spec.veyll.org
+    about: Read the formal language specification and verification semantics
+  - name: "Report a Bug"
+    url: https://github.com/veyll-lang/veyll/issues/new?template=bug_report.yml
+    about: Report a bug in veyll, veylc, Prism, Loom, Trace, Spec, Docs, or VS Code
+  - name: "Request a Feature"
+    url: https://github.com/veyll-lang/veyll/issues/new?template=feature_request.yml
+    about: Propose a new feature or enhancement
+  - name: "Submit an RFC"
+    url: https://github.com/veyll-lang/spec/issues/new?template=rfc_proposal.yml
+    about: Propose a language or specification RFC
