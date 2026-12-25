@@ -1,7 +1,7 @@
 # Veyll Language Roadmap
 
-**Last updated:** 2026-12-25  
-**Current version:** 0.7.0 (`veyll-lang/veyll`)
+**Last updated:** 2026-12-26  
+**Current version:** 0.8.0 (`veyll-lang/veyll`)
 
 This roadmap covers the **Veyll programming language, `veylc` compiler, temporal constraint solver, reversible runtime, default `std/` libraries, and `veyl` CLI** (`veyll-lang/veyll`) from `0.1.0` to `3.0.0`.
 
@@ -30,8 +30,8 @@ This roadmap covers the **Veyll programming language, `veylc` compiler, temporal
 | **0.5.0** | Completed | Generics & monomorphization, trait bounds (`Reversible`, `Hashable`, `Eq`, `Ord`, `Display`), lossless `veyl fmt`, `veyl doc`, `std/option` + `result` + `string` + `iter` + `fmt` |
 | **0.6.0** | Completed | Compiler integration protocols (`veyl-lsp` protocol crate, DAP/trace streaming API, `veyl.toml`/`veyl.lock` resolver API), `std/io` + `std/json` + `std/sync` |
 | **0.7.0** | Completed | Deterministic multi-core parallel timeline exploration, pure-Rust native AOT, incremental query engine, `std/crypto` + `std/net` + `std/state_machine` |
-| **0.8.0** | Next | CEGAR & richer SMT theories (arrays, bitvectors, ADTs, NRA), function contracts (`requires`/`ensures`/`modifies`), `std/testing` + `std/decimal` + `std/physics` |
-| **0.9.0** | Planned | Formal semantics & mechanized soundness proofs (Lean 4/Coq), conformance suite, security & WCAG 2.1 AA CLI audits, signed tier-1 binaries & `veylup` |
+| **0.8.0** | Completed | CEGAR & richer SMT theories (arrays, bitvectors, ADTs, NRA), function contracts (`requires`/`ensures`/`modifies`), `std/testing` + `std/decimal` + `std/physics` |
+| **0.9.0** | Next | Formal semantics & mechanized soundness proofs (Lean 4/Coq), conformance suite, security & WCAG 2.1 AA CLI audits, signed tier-1 binaries & `veylup` |
 | **1.0.0** | Planned | Frozen `.vyl` v1.0 syntax/semantics & `.vyltrace` wire format, SemVer stability, 18-month LTS |
 | **2.0.0** | Planned | Distributed causal time, hybrid ODEs, compositional verification, deterministic parallelism, `veyl-embed` |
 | **3.0.0** | Planned | Dependent temporal types, synthesis, `veylc-cert`, verifiable receipts, `no_std` real-time/RTL, 5-year LTS |
@@ -98,11 +98,11 @@ This roadmap covers the **Veyll programming language, `veylc` compiler, temporal
 - [x] **Incremental Query Engine:** Fine-grained AST/HIR/MIR compilation caching with early-cutoff across multi-file projects (`veyl-query`, `veyl cache`)
 - [x] **Default Libraries (`std/`):** `std::crypto` (BLAKE3, SHA-256, Ed25519-style signing), `std::net` (deterministic simulated sockets), `std::state_machine`
 
-### 0.8.0 — CEGAR Verification, Function Contracts & Domain `std/`
+### 0.8.0 — CEGAR Verification, Function Contracts & Domain `std/` (Completed)
 
-- [ ] **CEGAR & Richer SMT Theories:** Counterexample-guided abstraction refinement plus SMT encoding for arrays, bitvectors, algebraic data types, and non-linear real arithmetic
-- [ ] **Function Contracts:** `requires`, `ensures`, and `modifies` clauses checked statically by the solver
-- [ ] **Default Libraries (`std/`):** `std::testing` (property-based temporal fuzzing & shrinking), `std::decimal` (deterministic fixed-point finance), `std::physics` (symplectic integrators)
+- [x] **CEGAR & Richer SMT Theories:** Counterexample-guided abstraction refinement plus SMT encoding for arrays, bitvectors (`QF_BV`), algebraic data types (`declare-datatypes`), and non-linear real arithmetic (`QF_NRA`)
+- [x] **Function Contracts:** `requires`, `ensures`, and `modifies` clauses checked statically by the solver and enforced at runtime
+- [x] **Default Libraries (`std/`):** `std::testing` (property-based temporal fuzzing & shrinking), `std::decimal` (deterministic fixed-point finance), `std::physics` (symplectic integrators)
 
 ### 0.9.0 — Formal Semantics, Security Audit & Release Engineering
 
