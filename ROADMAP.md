@@ -127,6 +127,7 @@ This roadmap covers the **Veyll programming language, `veylc` compiler, temporal
 - [ ] **Compositional verification:** Assume-guarantee module contracts (`requires`, `ensures`, `preserves`) for million-line codebases without re-solving dependencies
 - [ ] **Deterministic multi-core & GPU parallelism:** SIMD/GPU batched ensembles with bit-for-bit identical branch IDs and BLAKE3 hashes
 - [ ] **Typed reversible effect boundaries & `veyl-embed`:** Strict separation of pure temporal zones from external I/O, `compensate ~> ...` saga rollbacks, stable C ABI, and Rust/Python/TypeScript bindings
+- [ ] **macOS CI & Tier-1 runner validation:** Re-enable `macos-latest` matrix in CI for unit, integration, and release verification
 - [ ] Automated `veyl migrate` tooling from `1.x`
 
 ### 3.0.0 — Dependent Temporal Types, Synthesis & Certified Execution
