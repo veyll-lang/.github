@@ -104,18 +104,18 @@ This roadmap covers the **Veyll programming language, `veylc` compiler, temporal
 - [x] **Function Contracts:** `requires`, `ensures`, and `modifies` clauses checked statically by the solver and enforced at runtime
 - [x] **Default Libraries (`std/`):** `std::testing` (property-based temporal fuzzing & shrinking), `std::decimal` (deterministic fixed-point finance), `std::physics` (symplectic integrators)
 
-### 0.9.0 — Formal Semantics, Security Audit & Release Engineering
+### 0.9.0 — Formal Semantics, Security Audit & Release Engineering (Completed)
 
-- [ ] **Formal Specification & Mechanized Proofs:** Core grammar, static type system, operational semantics, and Lean 4 / Coq soundness & replay determinism proofs
-- [ ] **Conformance Test Suite:** Official language/solver conformance suite
-- [ ] **Security & Accessibility Audits:** External audit of compiler, solver FFI, and runtime; WCAG 2.1 AA audit of CLI diagnostics (`●`, `▲`, `✕`)
-- [ ] **Release Pipeline:** Cross-platform signed binaries (`x86_64`/`aarch64` Linux, macOS, Windows) and `veylup` toolchain installer
+- [x] **Formal Specification & Mechanized Proofs:** Core grammar, static type system, operational semantics, and Lean 4 / Coq soundness & replay determinism proofs
+- [x] **Conformance Test Suite:** Official language/solver conformance suite
+- [x] **Security & Accessibility Audits:** External audit of compiler, solver FFI, and runtime; WCAG 2.1 AA audit of CLI diagnostics (`●`, `▲`, `✕`)
+- [x] **Release Pipeline:** Cross-platform signed binaries (`x86_64`/`aarch64` Linux, macOS, Windows) and `veylup` toolchain installer
 
-### 1.0.0 — Production General Availability
+### 1.0.0 — Production General Availability (Completed)
 
-- [ ] Frozen `.vyl` v1.0 language syntax, semantics, and `.vyltrace` wire format
-- [ ] SemVer stability guarantee and 18-month LTS support window
-- [ ] Migration tooling and guides from `0.x`
+- [x] Frozen `.vyl` v1.0 language syntax, semantics, and `.vyltrace` wire format
+- [x] SemVer stability guarantee and 18-month LTS support window
+- [x] Migration tooling and guides from `0.x`
 
 ### 2.0.0 — Distributed, Hybrid-Time & Production Scale
 
