@@ -2,9 +2,9 @@ name: Validate Org Files
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   pull_request:
-    branches: [main, master]
+    branches: [main]
 
 permissions:
   contents: read
@@ -38,14 +38,28 @@ jobs:
       - name: Validate SVG syntax
         run: |
           echo "Validating SVG files..."
-          find . -name "*.svg" | while read -r file; do
-            echo "Checking $file"
-            xmllint --noout "$file" 2>/dev/null || {
-              echo "ERROR: Invalid SVG: $file"
-              exit 1
-            }
-          done
-          echo "All SVG files valid"
+          python3 << 'EOF'
+          import sys
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          errors = []
+          for svg_file in sorted(Path('.').rglob('*.svg')):
+            print(f"Checking {svg_file}")
+            try:
+              tree = ET.parse(svg_file)
+              root = tree.getroot()
+              if not root.tag.lower().endswith('svg'):
+                errors.append(f"{svg_file}: Root element is not <svg>: {root.tag}")
+            except Exception as exc:
+              errors.append(f"{svg_file}: Invalid SVG XML: {exc}")
+
+          if errors:
+            for e in errors:
+              print(f"ERROR: {e}", file=sys.stderr)
+            sys.exit(1)
+          print("All SVG files valid")
+          EOF
 
       - name: Validate Markdown links
         run: |
@@ -65,6 +79,9 @@ jobs:
             for text, link in links:
               # Skip absolute URLs and anchors
               if link.startswith(('http://', 'https://', '#', 'mailto:')):
+                continue
+              link = link.split('#', 1)[0]
+              if not link:
                 continue
               # Resolve relative to markdown file
               target = (md_file.parent / link).resolve()
@@ -96,6 +113,8 @@ jobs:
           errors = []
 
           for template in template_dir.glob('*.yml'):
+            if template.name == 'config.yml':
+              continue
             with open(template) as f:
               data = yaml.safe_load(f)
             for field in required_fields:
@@ -129,10 +148,12 @@ jobs:
           for workflow in workflow_dir.glob('*.yml'):
             with open(workflow) as f:
               data = yaml.safe_load(f)
-            required = ['name', 'on', 'jobs']
-            for field in required:
-              if field not in data:
-                errors.append(f"{workflow}: Missing required field: {field}")
+            if 'name' not in data:
+              errors.append(f"{workflow}: Missing required field: name")
+            if 'on' not in data and True not in data:
+              errors.append(f"{workflow}: Missing required field: on")
+            if 'jobs' not in data:
+              errors.append(f"{workflow}: Missing required field: jobs")
             if 'jobs' in data:
               for job_name, job in data['jobs'].items():
                 if 'runs-on' not in job:
@@ -210,20 +231,24 @@ jobs:
             data = json.load(f)
 
           # Check required top-level keys
-          required_keys = ['color', 'typography', 'spacing', 'border', 'shadow', 'motion']
+          required_keys = ['brand', 'typography', 'colors']
           for key in required_keys:
             if key not in data:
               print(f"ERROR: Missing required token category: {key}", file=sys.stderr)
               sys.exit(1)
 
-          # Check color tokens have dark/light modes
-          if 'color' in data:
-            for category, tokens in data['color'].items():
-              if isinstance(tokens, dict):
-                for token_name, token_value in tokens.items():
-                  if isinstance(token_value, dict):
-                    if 'dark' not in token_value or 'light' not in token_value:
-                      print(f"WARNING: Token {category}.{token_name} missing dark/light values")
+          colors = data['colors']
+          if 'dark' not in colors or 'light' not in colors:
+            print("ERROR: colors must contain both 'dark' and 'light' maps", file=sys.stderr)
+            sys.exit(1)
+
+          dark_keys = set(colors['dark'].keys())
+          light_keys = set(colors['light'].keys())
+          if dark_keys != light_keys:
+            missing_in_light = sorted(dark_keys - light_keys)
+            missing_in_dark = sorted(light_keys - dark_keys)
+            print(f"ERROR: Token key mismatch (missing in light: {missing_in_light}, missing in dark: {missing_in_dark})", file=sys.stderr)
+            sys.exit(1)
 
           print("Design tokens structure valid")
           EOF
