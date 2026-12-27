@@ -8,15 +8,22 @@ This repository contains community health files, issue/PR templates, GitHub Acti
 
 ```
 .
-├── assets/                    # Brand assets (copied from veyll-brand-assets)
-│   ├── banner-dark.svg/.png   # GitHub social preview (dark)
-│   ├── banner-light.svg/.png  # GitHub social preview (light)
-│   ├── logo-horizontal-dark.svg/.png   # Horizontal lockup (dark)
-│   ├── logo-horizontal-light.svg/.png  # Monochrome lockup (light)
-│   ├── github-avatar.svg/.png           # Org avatar
-│   └── badges/               # Flat badges (veylc, constraints, compiler icon)
+├── assets/                          # Brand & README assets (from veyll-brand-assets & veyll-file-icons-suite)
+│   ├── banner-dark.svg/.png         # GitHub social preview (dark)
+│   ├── banner-light.svg/.png        # GitHub social preview (light)
+│   ├── veyll-animated-banner-dark.gif   # Animated hero banner (dark)
+│   ├── veyll-animated-banner-light.gif  # Animated hero banner (light)
+│   ├── footer-dark.svg / footer-light.svg
+│   ├── temporal-execution-diagram.svg
+│   ├── logo-horizontal-dark.svg/.png
+│   ├── logo-horizontal-light.svg/.png
+│   ├── github-avatar.svg/.png       # Org avatar
+│   ├── badges/                      # Flat badges (veylc, constraints, determinism, wcag, license)
+│   ├── icons/                       # 12 Veyll ecosystem file-type SVG icons
+│   ├── veyll-tokens.css             # CSS custom properties
+│   └── veyll-tokens.json            # Structured design tokens
 ├── profile/
-│   └── README.md             # Org profile README (dark/light via <picture>)
+│   └── README.md                    # Org profile README (dark/light via <picture>)
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
 │   │   ├── bug_report.yml           # Bug reports with .vyl repro & timeline trace
@@ -26,14 +33,17 @@ This repository contains community health files, issue/PR templates, GitHub Acti
 │   ├── PULL_REQUEST_TEMPLATE.md     # PR checklist: tests, spec, replay, docs
 │   └── workflows/
 │       └── validate-org-files.yml   # CI: validates YAML, JSON, SVG, links, tokens
-├── CODE_OF_CONDUCT.md        # Contributor Covenant v2.1
-├── CONTRIBUTING.md           # Cross-repo contribution guide + RFC process
-├── SECURITY.md               # Vulnerability disclosure, supported versions, SLA
-├── SUPPORT.md                # Help channels (Discussions, Docs, Issues, Discord)
-├── GOVERNANCE.md             # Maintainer model, consensus, releases, steering
-├── ROADMAP.md                # Phased roadmap v0.9 → v1.0 across all repos
-├── LICENSE                   # MIT OR Apache-2.0 dual-license
-└── README.md                 # This file
+├── .gitignore                       # Standard org-wide ignore rules
+├── .gitmessage                      # Conventional Commit message template
+├── CODE_OF_CONDUCT.md               # Contributor Covenant v2.1
+├── CONTRIBUTING.md                  # Cross-repo contribution guide + RFC process
+├── GOVERNANCE.md                    # Maintainer model, consensus, releases, steering
+├── SECURITY.md                      # Vulnerability disclosure, supported versions, SLA
+├── SUPPORT.md                       # Help channels (Discussions, Docs, Issues, Discord)
+├── LICENSE                          # Dual-license notice
+├── LICENSE-APACHE                   # Apache License, Version 2.0
+├── LICENSE-MIT                      # MIT License
+└── README.md                        # This file
 ```
 
 ## How Org-Wide Defaults Work
@@ -87,4 +97,4 @@ When brand assets are updated in `veyll-brand-assets`:
 
 ## License
 
-MIT OR Apache-2.0 — see [LICENSE](LICENSE).
+Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. See [LICENSE](LICENSE).

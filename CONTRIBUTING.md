@@ -107,9 +107,9 @@ Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `chore`, `ci`, `build`
 
 ### veyll-lang/trace (Debugger)
 
-- Replay engine: deterministic, single-threaded by default
-- Timeline hashes: SHA-256 of canonical state representation
-- UI: Web-based, WASM replay core
+- Replay engine: deterministic, single-threaded by default (`trace-core`)
+- Timeline hashes: BLAKE3 Merkle roots over canonical state representations (with IEEE-754 normalization)
+- Frontends: Headless CLI (`veyl-trace`), Ratatui TUI, DAP (`veyl-trace-dap`), and offline Web Inspector (`veyl-trace serve`)
 
 ### veyll-lang/spec (Specification)
 
@@ -153,14 +153,15 @@ See [RFC Process](https://github.com/veyll-lang/spec/blob/main/RFC_PROCESS.md) f
 
 ## Code Standards
 
-### Rust (veyll, trace, veylc)
+### Rust (veyll, trace, loom)
 
 - Edition: 2021
 - Style: `rustfmt` (default config)
 - Lints: `clippy::pedantic` + `clippy::nursery` (allow-list exceptions documented)
-- Minimum MSRV: 1.80
+- Minimum MSRV: 1.75 (`veyll`, `trace`) / 1.88 (`loom`)
 - Dependencies: Minimal; prefer stdlib; audit with `cargo audit`
 - Error handling: `Result`/`Option`; no `unwrap()` in production paths
+- Memory & determinism: `#![forbid(unsafe_code)]` in core crates; `BTreeMap`/`BTreeSet` over `HashMap`/`HashSet`
 - Logging: `tracing` with structured fields; `error!`/`warn!`/`info!`/`debug!`/`trace!`
 
 ### TypeScript (prism, loom, vscode)
@@ -193,8 +194,8 @@ See [RFC Process](https://github.com/veyll-lang/spec/blob/main/RFC_PROCESS.md) f
 |-----------|---------|----------|
 | Unit tests | `cargo test` / `npm test` / `pytest` | Yes |
 | Integration tests | `cargo test --test integration` | For runtime/solver changes |
-| Deterministic replay | `trace replay <trace-file>` | For veyll/trace changes |
-| Constraint verification | `veylc --verify <file.vyl>` | For solver changes |
+| Deterministic replay | `veyl-trace verify --strict <trace-file>` / `veyl replay --verify <trace-file>` | For veyll/trace changes |
+| Constraint verification | `veyl check --verify <file.vyl>` / `loom check` | For solver/loom changes |
 
 ### Additional Checks
 
@@ -255,4 +256,4 @@ See [SECURITY.md](SECURITY.md) for vulnerability reporting and supported version
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the project's dual license (MIT OR Apache-2.0).
+By contributing, you agree that your contributions will be licensed under the project's dual license ([MIT](LICENSE-MIT) OR [Apache-2.0](LICENSE-APACHE)).

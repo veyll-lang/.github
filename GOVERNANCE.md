@@ -108,16 +108,16 @@ RFCs are the primary mechanism for evolving Veyll's temporal semantics.
 
 ### Core Repositories (Maintained by Veyll Team)
 
-| Repository | Purpose | License |
-|------------|---------|---------|
-| veyll-lang/veyll | Language, compiler, solver, runtime, stdlib, CLI | MIT OR Apache-2.0 |
-| veyll-lang/prism | Official IDE | MIT OR Apache-2.0 |
-| veyll-lang/loom | Package registry | MIT OR Apache-2.0 |
-| veyll-lang/trace | Debugger, replay | MIT OR Apache-2.0 |
-| veyll-lang/spec | Formal specification | CC-BY-4.0 |
-| veyll-lang/docs | Documentation | CC-BY-4.0 |
-| veyll-lang/vscode | VS Code extension | MIT OR Apache-2.0 |
-| veyll-lang/.github | Org-wide files | MIT OR Apache-2.0 |
+| Repository | Purpose | Status | License |
+| :--- | :--- | :--- | :--- |
+| `veyll-lang/veyll` | Language, `veylc` compiler, solver, runtime, stdlib, `veyl` CLI | `1.0.0` GA (LTS) | MIT OR Apache-2.0 |
+| `veyll-lang/trace` | Temporal debugger, TUI, DAP, offline web inspector, replay engine | `1.0.0` GA (LTS) | MIT OR Apache-2.0 |
+| `veyll-lang/loom` | Package registry, constraint-aware resolver, supply-chain manager | `1.0.0` GA (LTS) | MIT OR Apache-2.0 |
+| `veyll-lang/vscode` | Official VS Code extension (`veyll-lang.veyll`) | `1.0.0` GA (LTS) | MIT OR Apache-2.0 |
+| `veyll-lang/.github` | Org-wide community health files, templates, brand assets | Active | MIT OR Apache-2.0 |
+| `veyll-lang/prism` | Official IDE for `.vyl` & branching timelines | Planned | MIT OR Apache-2.0 |
+| `veyll-lang/spec` | Formal specification & verification semantics | Planned | CC-BY-4.0 |
+| `veyll-lang/docs` | Official documentation & learning resources | Planned | CC-BY-4.0 |
 
 ### Community Repositories
 
@@ -162,4 +162,4 @@ This governance document can be amended by:
 
 ---
 
-*Last updated: 2026-12-22*
+*Last updated: 2026-12-28*

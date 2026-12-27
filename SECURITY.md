@@ -2,9 +2,15 @@
 
 ## Supported Versions
 
-Veyll has not been released yet. No versions are currently supported.
+The following `1.0.x` LTS releases are currently supported with security updates:
 
-Once v0.1.0 is released, this table will be populated with supported versions and their end-of-support dates.
+| Component | Version | Status | Support Window |
+| :--- | :--- | :--- | :--- |
+| `veyll-lang/veyll` | `1.0.x` | Supported (LTS) | `2026-12-26` – `2028-06-26` |
+| `veyll-lang/trace` | `1.0.x` | Supported (LTS) | `2026-12-26` – `2028-06-26` |
+| `veyll-lang/loom` | `1.0.x` | Supported (LTS) | `2026-12-26` – `2028-06-26` |
+| `veyll-lang/vscode` | `1.0.x` | Supported (LTS) | `2026-12-26` – `2028-06-26` |
+| Pre-release | `< 1.0.0` | Unsupported | Upgrade to `1.0.0` |
 
 ## Reporting a Vulnerability
 
@@ -77,7 +83,7 @@ We will:
 
 - All parser inputs validated; no unbounded recursion
 - Constraint solver: complexity bounds enforced; no solver-induced hangs
-- Replay engine: state hashes cryptographically verified (SHA-256)
+- Replay engine: state hashes cryptographically verified (BLAKE3 with canonical IEEE-754 float normalization)
 - No `unsafe` without formal justification and review
 - FFI boundaries: explicit validation, no implicit trust
 

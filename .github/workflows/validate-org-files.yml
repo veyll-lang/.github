@@ -2,9 +2,9 @@ name: Validate Org Files
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
-    branches: [main]
+    branches: [main, master]
 
 permissions:
   contents: read
@@ -159,7 +159,7 @@ jobs:
           content = readme.read_text(encoding='utf-8')
 
           # Find image references
-          images = re.findall(r'!\[([^\]]*)\]\(([^)]+)\)', content)
+          images = [m[1] for m in re.findall(r'!\[([^\]]*)\]\(([^)]+)\)', content)]
           images += re.findall(r'<img[^>]+src=["\']([^"\']+)["\']', content)
           images += re.findall(r'<source[^>]+srcset=["\']([^"\']+)["\']', content)
 
